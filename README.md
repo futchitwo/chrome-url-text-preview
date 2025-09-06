@@ -1,5 +1,12 @@
-# Vue 3 + TypeScript + Vite
+# Chrome URL text preview
+Chromeでタブグループをテキストとしてコピーする際に出力される以下の形式のリストのプレビューを表示する。
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+- スタック：Vue, Nuxtjs
+- テキストボックスとsubmitボタンがある。以下の形式のURLが入力されるので、URLのリストとページ情報（タイトル、description, ogp, twitter card player）
+```txt
+1. https://example.com
+2. https://othersite.example.jp
+```
+- サーバーサイドでopengraph情報を確認、twitter cardにも対応
+
