@@ -27,9 +27,10 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import type { Preview } from '#shared/types';
 
 const urlsText = ref('');
-const previews = ref<any[]>([]);
+const previews = ref<Preview[]>([]);
 const loading = ref(false);
 
 const fetchPreviews = async () => {
@@ -39,13 +40,13 @@ const fetchPreviews = async () => {
   const urls = urlsText.value.split('\n').map(line => {
       // "1. "のような接頭辞を削除する
       const match = line.match(/\d+\.\s+(.*)/);
-      return match ? match[1] : line;
-  }).filter(line => line!.trim() !== '' && line!.startsWith('http'));
+      return match?.[1] || line;
+  }).filter(line => line.trim() !== '' && line.startsWith('http'));
 
 
   if (urls.length > 0) {
     try {
-      const response = await $fetch('/api/preview', {
+      const response = await $fetch<Preview[]>('/api/preview', {
         method: 'POST',
         body: { urls },
       });

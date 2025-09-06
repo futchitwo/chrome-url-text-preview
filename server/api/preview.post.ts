@@ -1,7 +1,8 @@
 
 import * as cheerio from 'cheerio';
+import type { Preview } from '#shared/types';
 
-export default defineEventHandler(async (event) => {
+export default defineEventHandler(async (event): Promise<Preview[]> => {
   const { urls } = await readBody(event);
 
   if (!urls || !Array.isArray(urls)) {
@@ -12,7 +13,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const results = await Promise.all(
-    urls.map(async (url) => {
+    urls.map(async (url): Promise<Preview> => {
       try {
         const html = await $fetch<string>(url);
         const $ = cheerio.load(html);
