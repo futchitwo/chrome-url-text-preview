@@ -26,7 +26,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import type { Preview } from '#shared/types';
 
 const urlsText = ref('');
@@ -51,6 +51,11 @@ const fetchPreviews = async () => {
         body: { urls },
       });
       previews.value = response;
+
+      // Save to localStorage
+      localStorage.setItem('urlsText', urlsText.value);
+      localStorage.setItem('previews', JSON.stringify(response));
+
     } catch (error) {
       console.error('Error fetching previews:', error);
     }
@@ -58,6 +63,19 @@ const fetchPreviews = async () => {
   
   loading.value = false;
 };
+
+// Load from localStorage on component mount
+onMounted(() => {
+  const savedUrls = localStorage.getItem('urlsText');
+  const savedPreviews = localStorage.getItem('previews');
+
+  if (savedUrls) {
+    urlsText.value = savedUrls;
+  }
+  if (savedPreviews) {
+    previews.value = JSON.parse(savedPreviews);
+  }
+});
 </script>
 
 <style scoped>
